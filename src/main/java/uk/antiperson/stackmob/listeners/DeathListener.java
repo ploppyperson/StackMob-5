@@ -1,7 +1,6 @@
 package uk.antiperson.stackmob.listeners;
 
 import org.bukkit.Statistic;
-import org.bukkit.entity.EntityType;
 import org.bukkit.entity.ExperienceOrb;
 import org.bukkit.entity.Slime;
 import org.bukkit.event.EventHandler;
@@ -79,9 +78,9 @@ public class DeathListener implements Listener {
             doDrops(stackEntity, toMultiply, event.getDrops(), event);
         }
         event.setDroppedExp(experience);
-        if (Utilities.isPaper() && event.isCancelled()) {
-            ExperienceOrb orb = (ExperienceOrb) event.getEntity().getWorld().spawnEntity(event.getEntity().getLocation(), EntityType.EXPERIENCE_ORB);
-            orb.setExperience(experience);
+        if (Utilities.isPaper() && event.isCancelled() && experience > 0) {
+            // Set the value before the orb is spawned: nearby orbs are merged into it at that moment.
+            event.getEntity().getWorld().spawn(event.getEntity().getLocation(), ExperienceOrb.class, orb -> orb.setExperience(experience));
         }
         if (stackEntity.getEntityConfig().isPlayerStatMulti()) {
             if (event.getEntity().getKiller() != null) {
