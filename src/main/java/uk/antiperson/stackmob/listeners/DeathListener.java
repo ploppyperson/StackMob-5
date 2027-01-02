@@ -49,6 +49,8 @@ public class DeathListener implements Listener {
             if (stackEntity.getEntityConfig().isSkipDeathAnimation()) {
                 toMultiply = deathStep;
                 event.setCancelled(true);
+                // The same entity becomes the next mob, so it must not keep the immunity from the fatal hit.
+                event.getEntity().setNoDamageTicks(0);
                 stackEntity.incrementSize(-deathStep);
                 deathMethod.onSpawn(stackEntity);
             } else {
